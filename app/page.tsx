@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -5,11 +8,12 @@ import {
   Check,
   Cpu,
   Globe2,
+  Menu,
   MonitorCog,
   PackageCheck,
   ReceiptText,
-  ShieldCheck,
   Wrench,
+  X,
 } from "lucide-react";
 
 import philtechLogo from "../assets/philtech.png";
@@ -95,58 +99,108 @@ const values = [
 ];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <main className="overflow-hidden">
-      <header className="absolute inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/60 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-          <a href="#top" aria-label="PHILTECH Solutions home">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-background/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+          <a
+            href="#top"
+            aria-label="PHILTECH Solutions home"
+            className="flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            onClick={() => setMenuOpen(false)}
+          >
             <Image
               src={philtechLogo}
               alt="PHILTECH Solutions"
-              className="h-12 w-auto"
+              className="h-34 w-auto"
               priority
             />
           </a>
-          <nav className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1 text-sm font-medium text-white/75 md:flex">
-            <a className="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white" href="#about">About</a>
-            <a className="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white" href="#services">Services</a>
-            <a className="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white" href="#process">How we work</a>
-            <a className="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white" href="#contact">Contact</a>
+
+          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-600 lg:flex">
+            <a className="transition hover:text-slate-950" href="#about">About</a>
+            <a className="transition hover:text-slate-950" href="#services">Services</a>
+            <a className="transition hover:text-slate-950" href="#process">How we work</a>
+            <a className="transition hover:text-slate-950" href="#contact">Contact</a>
           </nav>
-          <Button
-            render={<a href="#contact" />}
-            nativeButton={false}
-            variant="outline"
-            size="lg"
-            className="border-white/30 bg-white/10 text-white hover:bg-white/20"
-          >
-            Let&apos;s talk <ArrowRight />
-          </Button>
+
+          <div className="flex items-center gap-2">
+            <Button
+              render={<a href="#contact" />}
+              nativeButton={false}
+              size="lg"
+              className="hidden sm:inline-flex"
+            >
+              Let&apos;s talk <ArrowRight />
+            </Button>
+            <Button
+              type="button"
+              size="icon"
+              variant="ghost"
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              className="size-10 rounded-full text-slate-700 hover:bg-slate-100 hover:text-slate-950 lg:hidden"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <X /> : <Menu />}
+            </Button>
+          </div>
         </div>
+
+        {menuOpen && (
+          <nav
+            id="mobile-navigation"
+            className="border-t border-slate-200 bg-background p-3 shadow-2xl lg:hidden"
+          >
+            {[
+              ["About", "#about"],
+              ["Services", "#services"],
+              ["How we work", "#process"],
+              ["Contact", "#contact"],
+            ].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                onClick={() => setMenuOpen(false)}
+                className="block rounded-lg px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-950"
+              >
+                {label}
+              </a>
+            ))}
+            <Button
+              render={<a href="#contact" onClick={() => setMenuOpen(false)} />}
+              nativeButton={false}
+              size="lg"
+              className="mt-2 w-full"
+            >
+              Let&apos;s talk <ArrowRight />
+            </Button>
+          </nav>
+        )}
       </header>
 
-      <section id="top" className="relative isolate flex min-h-[760px] items-center bg-slate-950 pt-24 text-white">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_78%_22%,rgba(37,99,235,.35),transparent_32%),linear-gradient(115deg,#020617_0%,#0f172a_65%,#172554_100%)]" />
-        <div className="absolute right-[-12%] top-28 -z-10 h-[520px] w-[520px] rounded-full border-[90px] border-blue-500/10" />
-        <div className="mx-auto grid w-full max-w-7xl gap-16 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
-          <div>
-            <Badge variant="soft" className="mb-7 gap-2 border-blue-300/20 bg-blue-400/10 px-4 py-2 text-sm text-blue-100">
-              <span className="h-2 w-2 rounded-full bg-blue-400" />
+      <section id="top" className="relative isolate flex min-h-[760px] items-center bg-slate-50 pt-[68px] text-slate-950">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,.95),transparent_48%),radial-gradient(circle_at_50%_100%,color-mix(in_oklch,var(--primary),transparent_94%),transparent_38%)]" />
+        <div className="mx-auto w-full max-w-[1440px] px-5 py-24 text-center sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-5xl">
+            <Badge variant="soft" className="mb-7 rounded-full border-slate-200 bg-white px-4 py-2 text-slate-600 shadow-sm">
               Technology that works for your business
             </Badge>
-            <h1 className="max-w-3xl text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-              Practical technology.
-              <span className="block text-blue-400">Built around you.</span>
+            <h1 className="mx-auto max-w-5xl text-5xl font-semibold leading-[1.05] tracking-[-0.045em] sm:text-6xl lg:text-[68px]">
+              Practical technology
+              <span className="block text-primary">built around you.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-8 text-slate-300">
-              PHILTECH Solutions helps businesses work faster, smarter and with greater control through reliable software, hardware and IT services.
+            <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-slate-600">
+              Reliable software, hardware and IT solutions for businesses that want to work faster, smarter and with greater control.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
               <Button
                 render={<a href="#services" />}
                 nativeButton={false}
                 size="lg"
-                className="h-12 px-6 text-base"
               >
                 Explore our solutions <ArrowRight />
               </Button>
@@ -155,63 +209,12 @@ export default function Home() {
                 nativeButton={false}
                 size="lg"
                 variant="outline"
-                className="h-12 border-white/20 bg-white/5 px-6 text-base text-white hover:bg-white/10"
               >
                 About PHILTECH
               </Button>
             </div>
-            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-300">
-              {["Software", "Hardware", "Web", "IT Support"].map((item) => (
-                <span key={item} className="flex items-center gap-2">
-                  <Check className="size-4 text-blue-400" /> {item}
-                </span>
-              ))}
-            </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-xl lg:ml-auto">
-            <div className="absolute -inset-5 rounded-[2rem] bg-blue-500/10 blur-2xl" />
-            <Card className="relative overflow-hidden border-white/10 bg-slate-900/80 py-0 text-white shadow-2xl backdrop-blur">
-              <CardHeader className="border-b border-white/10 bg-slate-950/50 px-6 py-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardDescription className="text-slate-400">Business overview</CardDescription>
-                    <CardTitle className="mt-1 text-xl">Your operations, connected</CardTitle>
-                  </div>
-                  <div className="rounded-lg bg-blue-500 p-2"><BarChart3 className="size-5" /></div>
-                </div>
-              </CardHeader>
-              <CardContent className="grid gap-4 p-6">
-                <div className="grid grid-cols-3 gap-3">
-                  {[
-                    ["Sales", "Live"],
-                    ["Inventory", "Synced"],
-                    ["Reports", "Ready"],
-                  ].map(([label, value]) => (
-                    <div key={label} className="rounded-xl border border-white/10 bg-white/5 p-4">
-                      <p className="text-xs text-slate-400">{label}</p>
-                      <p className="mt-2 text-sm font-medium">{value}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="rounded-xl border border-white/10 bg-slate-950/60 p-5">
-                  <div className="mb-5 flex items-center justify-between">
-                    <span className="text-sm text-slate-300">Monthly performance</span>
-                    <span className="text-xs text-emerald-400">On track</span>
-                  </div>
-                  <div className="flex h-36 items-end gap-3">
-                    {[35, 52, 43, 72, 58, 88, 76].map((height, index) => (
-                      <div key={index} className="flex-1 rounded-t bg-blue-500/80" style={{ height: `${height}%` }} />
-                    ))}
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-4">
-                  <ShieldCheck className="size-5 text-emerald-400" />
-                  <p className="text-sm text-emerald-100">Reliable support beyond delivery</p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
         </div>
       </section>
 
@@ -384,7 +387,7 @@ export default function Home() {
               render={<a href="mailto:philtechsolutions27@gmail.com" />}
               nativeButton={false}
               size="lg"
-              className="mt-8 h-12 bg-white px-6 text-blue-700 hover:bg-blue-50"
+              className="mt-8 bg-white text-blue-700 hover:bg-blue-50"
             >
               Send us a message <ArrowRight />
             </Button>
